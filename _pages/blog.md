@@ -9,7 +9,7 @@ pagination:
   enabled: true
   collection: posts
   permalink: /page/:num/
-  per_page: 1
+  per_page: 9
   sort_field: date
   sort_reverse: true
   trail:
@@ -17,178 +17,91 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
-<div class="post">
+<div class="post blog-landing">
 
 {% assign blog_name_size = site.blog_name | size %}
 {% assign blog_description_size = site.blog_description | size %}
 
 {% if blog_name_size > 0 or blog_description_size > 0 %}
 
-  <div class="header-bar">
+  <div class="header-bar blog-header">
     <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
+    {% if blog_description_size > 0 %}
+      <p class="blog-subtitle">{{ site.blog_description }}</p>
+    {% endif %}
   </div>
-  {% endif %}
+{% endif %}
 
-{% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
+{% assign all_tags = site.tags | sort %}
+{% assign all_categories = site.categories | sort %}
+{% if all_tags.size > 0 or all_categories.size > 0 %}
 
-  <div class="tag-category-list">
-    <ul class="p-0 m-0">
-      {% for tag in site.display_tags %}
+  <nav class="blog-filters" aria-label="Browse posts by tag or category">
+    <ul>
+      {% for category in all_categories %}
         <li>
-          <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | append: '/' | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
+          <a class="blog-filter" href="{{ category[0] | slugify | append: '/' | prepend: '/blog/category/' | relative_url }}">
+            <i class="fa-solid fa-tag fa-xs" aria-hidden="true"></i> {{ category[0] }}
+            <span class="blog-filter-count">{{ category[1].size }}</span>
+          </a>
         </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
       {% endfor %}
-      {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-        <p>&bull;</p>
-      {% endif %}
-      {% for category in site.display_categories %}
+      {% for tag in all_tags %}
         <li>
-          <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | append: '/' | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
+          <a class="blog-filter" href="{{ tag[0] | slugify | append: '/' | prepend: '/blog/tag/' | relative_url }}">
+            <i class="fa-solid fa-hashtag fa-xs" aria-hidden="true"></i> {{ tag[0] }}
+            <span class="blog-filter-count">{{ tag[1].size }}</span>
+          </a>
         </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
       {% endfor %}
     </ul>
-  </div>
-  {% endif %}
+  </nav>
+{% endif %}
+
+{% if page.pagination.enabled %}
+{% assign postlist = paginator.posts %}
+{% assign is_first_page = false %}
+{% if paginator.page == 1 %}
+{% assign is_first_page = true %}
+{% endif %}
+{% else %}
+{% assign postlist = site.posts %}
+{% assign is_first_page = true %}
+{% endif %}
 
 {% assign featured_posts = site.posts | where: "featured", "true" %}
-{% if featured_posts.size > 0 %}
-<br>
+{% if is_first_page and featured_posts.size > 0 %}
 
-<div class="container featured-posts">
-{% assign is_even = featured_posts.size | modulo: 2 %}
-<div class="row row-cols-{% if featured_posts.size <= 2 or is_even == 0 %}2{% else %}3{% endif %}">
-{% for post in featured_posts %}
-<div class="col mb-4">
-<a href="{{ post.url | relative_url }}">
-<div class="card hoverable">
-<div class="row g-0">
-<div class="col-md-12">
-<div class="card-body">
-<div class="float-right">
-<i class="fa-solid fa-thumbtack fa-xs"></i>
-</div>
-<h3 class="card-title text-lowercase">{{ post.title }}</h3>
-<p class="card-text">{{ post.description }}</p>
-
-                    {% if post.external_source == blank %}
-                      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-                    {% else %}
-                      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-                    {% endif %}
-                    {% assign year = post.date | date: "%Y" %}
-
-                    <p class="post-meta">
-                      {{ read_time }} min read &nbsp; &middot; &nbsp;
-                      <a href="{{ year | append: '/' | prepend: '/blog/' | prepend: site.baseurl}}">
-                        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
+  <section class="blog-section" aria-label="Pinned posts">
+    <h2 class="blog-section-title"><i class="fa-solid fa-thumbtack fa-xs" aria-hidden="true"></i> Pinned</h2>
+    <div class="blog-grid">
+      {% for post in featured_posts %}
+        {% include blog_card.liquid post=post %}
       {% endfor %}
-      </div>
     </div>
-    <hr>
-
+  </section>
 {% endif %}
 
-  <ul class="post-list">
+{% if is_first_page and postlist.size > 0 %}
 
-    {% if page.pagination.enabled %}
-      {% assign postlist = paginator.posts %}
-    {% else %}
-      {% assign postlist = site.posts %}
-    {% endif %}
-
-    {% for post in postlist %}
-
-    {% if post.external_source == blank %}
-      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-    {% else %}
-      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-    {% endif %}
-    {% assign year = post.date | date: "%Y" %}
-    {% assign tags = post.tags | join: "" %}
-    {% assign categories = post.categories | join: "" %}
-
-    <li>
-
-{% if post.thumbnail %}
-
-<div class="row">
-          <div class="col-sm-9">
+  <section class="blog-section" aria-label="Latest post">
+    {% include blog_card.liquid post=postlist.first hero=true %}
+  </section>
+  {% assign grid_offset = 1 %}
+{% else %}
+  {% assign grid_offset = 0 %}
 {% endif %}
-        <h3>
-        {% if post.redirect == blank %}
-          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        {% elsif post.redirect contains '://' %}
-          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
-          <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        {% else %}
-          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
-        {% endif %}
-      </h3>
-      <p>{{ post.description }}</p>
-      <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
-        {{ post.date | date: '%B %d, %Y' }}
-        {% if post.external_source %}
-        &nbsp; &middot; &nbsp; {{ post.external_source }}
-        {% endif %}
-      </p>
-      <p class="post-tags">
-        <a href="{{ year | append: '/' | prepend: '/blog/' | prepend: site.baseurl}}">
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
 
-          {% if tags != "" %}
-          &nbsp; &middot; &nbsp;
-            {% for tag in post.tags %}
-            <a href="{{ tag | slugify | append: '/' | prepend: '/blog/tag/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
+{% if postlist.size > grid_offset %}
 
-          {% if categories != "" %}
-          &nbsp; &middot; &nbsp;
-            {% for category in post.categories %}
-            <a href="{{ category | slugify | append: '/' | prepend: '/blog/category/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
-    </p>
-
-{% if post.thumbnail %}
-
-</div>
-
-  <div class="col-sm-3">
-    <img class="card-img" src="{{post.thumbnail | relative_url}}" style="object-fit: cover; height: 90%" alt="image">
-  </div>
-</div>
+  <section class="blog-section" aria-label="{% if is_first_page %}More posts{% else %}Posts{% endif %}">
+    <div class="blog-grid">
+      {% for post in postlist offset: grid_offset %}
+        {% include blog_card.liquid post=post %}
+      {% endfor %}
+    </div>
+  </section>
 {% endif %}
-    </li>
-
-    {% endfor %}
-
-  </ul>
 
 {% if page.pagination.enabled %}
 {% include pagination.liquid %}

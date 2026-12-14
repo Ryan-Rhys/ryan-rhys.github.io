@@ -1,0 +1,75 @@
+{% comment %}
+  Blog landing card. Params: post (required), hero (optional, true for the large lead card).
+  The title link is stretched over the whole card, so the card is one click target with one accessible name.
+{% endcomment %}
+{% assign post = include.post %}
+{% if post.external_source == blank %}
+  {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+{% else %}
+  {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+{% endif %}
+{% if post.redirect == blank %}
+  {% assign card_url = post.url | relative_url %}
+  {% assign card_external = false %}
+{% elsif post.redirect contains '://' %}
+  {% assign card_url = post.redirect %}
+  {% assign card_external = true %}
+{% else %}
+  {% assign card_url = post.redirect | relative_url %}
+  {% assign card_external = false %}
+{% endif %}
+{% if include.hero %}
+  {% assign card_sizes = '(min-width: 768px) 520px, 95vw' %}
+{% else %}
+  {% assign card_sizes = '(min-width: 992px) 300px, (min-width: 768px) 45vw, 95vw' %}
+{% endif %}
+
+<article class="blog-card{% if include.hero %} blog-card--hero{% endif %}">
+  <div class="blog-card-media">
+    {% if post.thumbnail %}
+      {% assign thumb_alt = post.thumbnail_alt | default: post.title | escape %}
+      {% include figure.liquid path=post.thumbnail class="blog-card-img" sizes=card_sizes alt=thumb_alt %}
+    {% else %}
+      <div class="blog-card-placeholder" aria-hidden="true">
+        <i class="fa-solid fa-feather-pointed"></i>
+      </div>
+    {% endif %}
+  </div>
+  <div class="blog-card-body">
+    {% if include.hero %}
+      <p class="blog-card-eyebrow">Latest</p>
+    {% endif %}
+    <h2 class="blog-card-title">
+      <a
+        class="blog-card-link"
+        href="{{ card_url }}"
+        {% if card_external %}
+          target="_blank" rel="noopener noreferrer"
+        {% endif %}
+      >
+        {{- post.title -}}
+        {%- if card_external %}
+          <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>
+        {%- endif -%}
+      </a>
+    </h2>
+    {% if post.description %}
+      <p class="blog-card-description">{{ post.description }}</p>
+    {% endif %}
+    <p class="blog-card-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+      <span aria-hidden="true">&middot;</span>
+      {{ read_time }} min read
+      {% if post.external_source %}
+        <span aria-hidden="true">&middot;</span> {{ post.external_source }}
+      {% endif %}
+    </p>
+    {% if post.tags.size > 0 %}
+      <ul class="blog-chips" aria-label="Tags">
+        {% for tag in post.tags %}
+          <li class="blog-chip">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>
