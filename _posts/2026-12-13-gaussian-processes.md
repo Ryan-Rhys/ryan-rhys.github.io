@@ -10,7 +10,7 @@ thumbnail_alt: "Functions drawn from a Gaussian process with a squared exponenti
 giscus_comments: true
 ---
 
-> This post is adapted, with minor edits, from Section 2.1 of my PhD thesis, [Applications of Gaussian Processes at Extreme Lengthscales: From Molecules to Black Holes](https://arxiv.org/abs/2303.14291) (University of Cambridge, 2022). The figures are reproduced from the thesis. The companion post, [An Introduction to Bayesian Optimisation]({% post_url 2026-12-13-bayesian-optimisation %}), is adapted from Section 2.2.
+> This post is adapted, with minor edits, from Section 2.1 of my PhD thesis, [Gaussian Processes at Extreme Lengthscales: From Molecules to Black Holes](https://www.repository.cam.ac.uk/items/af055887-133e-40b0-a2c5-cf24835a6698) (University of Cambridge, 2023). The figures are reproduced from the thesis. The companion post, [An Introduction to Bayesian Optimisation]({% post_url 2026-12-13-bayesian-optimisation %}), is adapted from Section 2.2.
 
 ## Gaussian Processes
 
@@ -195,13 +195,14 @@ In the case of the nonparametric GP framework, model parameters do not have the 
 If this material is useful in your own work, please cite the thesis:
 
 ```bibtex
-@phdthesis{griffiths2022applications,
-  title  = {Applications of {G}aussian Processes at Extreme Lengthscales:
+@phdthesis{griffiths2023gaussian,
+  title  = {{G}aussian Processes at Extreme Lengthscales:
             From Molecules to Black Holes},
   author = {Griffiths, Ryan-Rhys},
   school = {University of Cambridge},
-  year   = {2022},
-  note   = {arXiv:2303.14291}
+  year   = {2023},
+  doi    = {10.17863/CAM.93643},
+  url    = {https://www.repository.cam.ac.uk/items/af055887-133e-40b0-a2c5-cf24835a6698}
 }
 ```
 

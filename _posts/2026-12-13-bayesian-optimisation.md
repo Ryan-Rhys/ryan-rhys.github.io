@@ -11,7 +11,7 @@ giscus_comments: true
 pseudocode: true
 ---
 
-> This post is adapted, with minor edits, from Section 2.2 of my PhD thesis, [Applications of Gaussian Processes at Extreme Lengthscales: From Molecules to Black Holes](https://arxiv.org/abs/2303.14291) (University of Cambridge, 2022). The figure is reproduced from the thesis. The post assumes the material in the companion post, [An Introduction to Gaussian Processes]({% post_url 2026-12-13-gaussian-processes %}), which is adapted from Section 2.1.
+> This post is adapted, with minor edits, from Section 2.2 of my PhD thesis, [Gaussian Processes at Extreme Lengthscales: From Molecules to Black Holes](https://www.repository.cam.ac.uk/items/af055887-133e-40b0-a2c5-cf24835a6698) (University of Cambridge, 2023). The figure is reproduced from the thesis. The post assumes the material in the companion post, [An Introduction to Gaussian Processes]({% post_url 2026-12-13-gaussian-processes %}), which is adapted from Section 2.1.
 
 ## Bayesian Optimisation
 
@@ -156,13 +156,14 @@ Additionally, ensembles of acquisition functions known as portfolios are popular
 If this material is useful in your own work, please cite the thesis:
 
 ```bibtex
-@phdthesis{griffiths2022applications,
-  title  = {Applications of {G}aussian Processes at Extreme Lengthscales:
+@phdthesis{griffiths2023gaussian,
+  title  = {{G}aussian Processes at Extreme Lengthscales:
             From Molecules to Black Holes},
   author = {Griffiths, Ryan-Rhys},
   school = {University of Cambridge},
-  year   = {2022},
-  note   = {arXiv:2303.14291}
+  year   = {2023},
+  doi    = {10.17863/CAM.93643},
+  url    = {https://www.repository.cam.ac.uk/items/af055887-133e-40b0-a2c5-cf24835a6698}
 }
 ```
 
