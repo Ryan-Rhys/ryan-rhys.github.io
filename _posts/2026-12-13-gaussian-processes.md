@@ -171,7 +171,7 @@ $$
 Here $$N$$ is the number of observations and $$\theta$$ again represents the set of kernel hyperparameters to be optimised under the objective. The two terms in the expression for the log marginal likelihood embody Occam's Razor ([Rasmussen and Ghahramani, 2001](https://proceedings.neurips.cc/paper/2000/hash/0950ca92a4dcf426067cfd2246bb5ff3-Abstract.html)) in their preference for selecting the simplest models that explain the data well as illustrated in Figure 4. The first term in Equation (14) penalises functions that do not fit the data adequately whereas the second term acts as a regulariser, disfavouring overly complex models. The negative log marginal likelihood (NLML) is the GP training objective for all experiments performed in the thesis.
 
 <div class="row justify-content-center mt-3">
-    <div class="col-sm-8 col-md-6 mt-3 mt-md-0">
+    <div class="col-8 col-sm-6 col-md-4 mt-3 mt-md-0">
         {% include figure.liquid path="assets/img/gp_occam.png" class="img-fluid rounded" zoomable=true alt="A narrow distribution for a simple model and a broad distribution for a complex model over the space of possible datasets" %}
     </div>
 </div>
