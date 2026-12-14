@@ -19,15 +19,6 @@ Bayesian optimisation (BO) ([Kushner, 1962](<https://doi.org/10.1016/0022-247X(6
 
 I gained a lot from reading the PhD theses of [Snoek (2013)](https://hdl.handle.net/1807/43732) and [Gelbart (2015)](https://dash.harvard.edu/handle/1/17467236), and I recommend both theses to readers who are new to BO.
 
-<div class="row justify-content-center mt-3">
-    <div class="col-sm-12 mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/bo_iterations.gif" class="img-fluid rounded" alt="An animation of three iterations of Bayesian optimisation showing the surrogate model and the acquisition function" %}
-    </div>
-</div>
-<div class="caption">
-    Three iterations of BO on a one-dimensional objective. Left: the GP surrogate (blue) and its uncertainty, fitted to the points queried so far (black), with the noise-free objective (dashed). Right: the acquisition function, whose maximiser is the next sampling location (dashed vertical line).
-</div>
-
 ### Black-Box Optimisation
 
 In many problems in science and engineering we are interested in solving global optimisation problems of the form
