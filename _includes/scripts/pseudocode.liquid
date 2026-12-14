@@ -14,6 +14,11 @@
         processEscapes: true,
         processEnvironments: true,
       },
+      chtml: {
+        /* pseudocode.js renders math outside MathJax's typeset pass, so MathJax's default adaptive CSS never
+           emits rules for glyphs used only inside algorithms (e.g. \gets, \cup, \mathrm{...}). Emit them all. */
+        adaptiveCSS: false,
+      },
     };
   </script>
   <script
