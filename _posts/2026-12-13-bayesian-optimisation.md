@@ -155,6 +155,8 @@ Additionally, ensembles of acquisition functions known as portfolios are popular
 
 If this material is useful in your own work, please cite the thesis:
 
+{% raw %}
+
 ```bibtex
 @phdthesis{griffiths2023gaussian,
   title  = {{G}aussian Processes at Extreme Lengthscales:
@@ -166,6 +168,8 @@ If this material is useful in your own work, please cite the thesis:
   url    = {https://www.repository.cam.ac.uk/items/af055887-133e-40b0-a2c5-cf24835a6698}
 }
 ```
+
+{% endraw %}
 
 ## References
 
