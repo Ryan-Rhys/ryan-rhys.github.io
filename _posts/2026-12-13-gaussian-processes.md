@@ -14,7 +14,7 @@ giscus_comments: true
 
 ## Gaussian Processes
 
-In the context of machine learning, a Gaussian process (GP) is a Bayesian nonparametric model for functions. GPs are attractive models when limited data is available, a setting common to many areas of the natural sciences, with even notable deep learning experts voicing a preference for GPs in the small data regime (Bengio, 2011). Furthermore, GPs possess several important properties for the applications considered in my thesis:
+In the context of machine learning, a Gaussian process (GP) is a Bayesian nonparametric model for functions. GPs are attractive models when limited data is available, a setting common to many areas of the natural sciences, with even notable deep learning experts voicing a preference for GPs in the small data regime ([Bengio, 2011](https://www.quora.com/What-are-some-advantages-of-using-Gaussian-Process-Models-vs-Neural-Networks)). Furthermore, GPs possess several important properties for the applications considered in my thesis:
 
 1. **Bayesian optimisation:** GPs have few hyperparameters that need to be determined by hand which lends itself well to the repeated surrogate model hyperparameter optimisation required by Bayesian optimisation.
 2. **Astronomical time series:** For astronomical time series, where noise processes are often well understood, it is possible to incorporate this knowledge into the design of the GP model.
@@ -22,7 +22,7 @@ In the context of machine learning, a Gaussian process (GP) is a Bayesian nonpar
 
 For readers who are new to GPs, the interactive article of [Görtler et al. (2019)](https://distill.pub/2019/visual-exploration-gaussian-processes/) is a useful companion to this post. The article provides a playground in which the kernel, the kernel hyperparameters and the observed data points can be varied in order to see the effect on the GP prior and the GP posterior.
 
-A Gaussian process may be defined as a collection of random variables, any finite subset of which have a joint Gaussian distribution (Rasmussen and Williams, 2006). In the cases considered here, the random variables represent the value of the function $$f(\mathbf{x})$$ at location $$\mathbf{x}$$. A stochastic process $$f$$ that follows a GP is written as
+A Gaussian process may be defined as a collection of random variables, any finite subset of which have a joint Gaussian distribution ([Rasmussen and Williams, 2006](https://gaussianprocess.org/gpml/)). In the cases considered here, the random variables represent the value of the function $$f(\mathbf{x})$$ at location $$\mathbf{x}$$. A stochastic process $$f$$ that follows a GP is written as
 
 $$
 f(\mathbf{x}) \sim \mathcal{GP}\big(m(\mathbf{x}), k(\mathbf{x}, \mathbf{x'})\big). \tag{1}
@@ -40,7 +40,7 @@ $$
 k(\mathbf{x}, \mathbf{x'}) = \mathbb{E}[(f(\mathbf{x}) - m(\mathbf{x}))(f(\mathbf{x'}) - m(\mathbf{x'}))]. \tag{3}
 $$
 
-In the absence of prior information on trends in the data, the mean function is typically set to zero following standardisation of the outputs. Standardisation, in this case refers to the common practice of subtracting the mean and dividing by the standard deviation of the data when fitting the GP in order to facilitate the identification of appropriate hyperparameters (Murray, 2008). The standardisation is reversed once the fitting procedure is complete in order to obtain predictions on the original scale of the data. $$m(\mathbf{x}) \equiv \mathbf{0}$$ will be assumed henceforth for the sake of the current presentation. The covariance function computes the pairwise covariance between two random variables (function values). In the GP literature, the covariance function is commonly referred to as the kernel. Informally, the kernel is responsible for determining the properties of the functions which the GP is capable of fitting e.g. smoothness and periodicity. The inductive bias created by the choice of kernel is an important consideration in GP modelling.
+In the absence of prior information on trends in the data, the mean function is typically set to zero following standardisation of the outputs. Standardisation, in this case refers to the common practice of subtracting the mean and dividing by the standard deviation of the data when fitting the GP in order to facilitate the identification of appropriate hyperparameters ([Murray, 2008](https://homepages.inf.ed.ac.uk/imurray2/teaching/08gp_slides.pdf)). The standardisation is reversed once the fitting procedure is complete in order to obtain predictions on the original scale of the data. $$m(\mathbf{x}) \equiv \mathbf{0}$$ will be assumed henceforth for the sake of the current presentation. The covariance function computes the pairwise covariance between two random variables (function values). In the GP literature, the covariance function is commonly referred to as the kernel. Informally, the kernel is responsible for determining the properties of the functions which the GP is capable of fitting e.g. smoothness and periodicity. The inductive bias created by the choice of kernel is an important consideration in GP modelling.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -62,13 +62,13 @@ $$
 k_{\text{SQE}}(\mathbf{x}, \mathbf{x'}) = \sigma_{f}^2 \exp\bigg(\frac{-\lVert\mathbf{x} - \mathbf{x'}\rVert^{2}}{2\ell^2}\bigg), \tag{4}
 $$
 
-where $$\lVert\cdot\rVert$$ is the Euclidean norm, $$\sigma_{f}^2$$ is the signal amplitude hyperparameter (vertical lengthscale) and $$\ell$$ is the (horizontal) lengthscale hyperparameter. Although Equation (4) is written with a single lengthscale shared across dimensions, for multidimensional input spaces it is possible to optimise a lengthscale per dimension. We will adopt the notation of $$\theta$$ to represent the set of kernel hyperparameters. An illustration of GPs with different lengthscales is given in Figure 1. It has been argued by Stein (1999) that the smoothness assumptions of the SQE kernel are unrealistic for many physical processes. As such, kernels such as the Matérn,
+where $$\lVert\cdot\rVert$$ is the Euclidean norm, $$\sigma_{f}^2$$ is the signal amplitude hyperparameter (vertical lengthscale) and $$\ell$$ is the (horizontal) lengthscale hyperparameter. Although Equation (4) is written with a single lengthscale shared across dimensions, for multidimensional input spaces it is possible to optimise a lengthscale per dimension. We will adopt the notation of $$\theta$$ to represent the set of kernel hyperparameters. An illustration of GPs with different lengthscales is given in Figure 1. It has been argued by [Stein (1999)](https://doi.org/10.1007/978-1-4612-1494-6) that the smoothness assumptions of the SQE kernel are unrealistic for many physical processes. As such, kernels such as the Matérn,
 
 $$
 k_{\text{Matérn}}(\mathbf{x}, \mathbf{x'}) = \frac{2^{1-\nu}}{\Gamma(\nu)}\bigg(\frac{\sqrt{2\nu}\,\lVert\mathbf{x} - \mathbf{x'}\rVert}{\ell}\bigg)^\nu K_{\nu}\bigg(\frac{\sqrt{2\nu}\,\lVert\mathbf{x} - \mathbf{x'}\rVert}{\ell}\bigg), \tag{5}
 $$
 
-are more commonly seen in the machine learning literature. Here $$K_{\nu}$$ is a modified Bessel function of the second kind, $$\Gamma$$ is the gamma function and $$\nu$$ is a non-negative hyperparameter of the kernel which is typically taken to be either $$\frac{3}{2}$$ or $$\frac{5}{2}$$ (Rasmussen and Williams, 2006). The lengthscale hyperparameter $$\ell$$ can be thought of loosely as a decay coefficient for the covariance between inputs as they become increasingly far apart in the input space; the further apart the inputs are, the less correlated they will be. The rational quadratic (RQ) kernel is defined as
+are more commonly seen in the machine learning literature. Here $$K_{\nu}$$ is a modified Bessel function of the second kind, $$\Gamma$$ is the gamma function and $$\nu$$ is a non-negative hyperparameter of the kernel which is typically taken to be either $$\frac{3}{2}$$ or $$\frac{5}{2}$$ ([Rasmussen and Williams, 2006](https://gaussianprocess.org/gpml/)). The lengthscale hyperparameter $$\ell$$ can be thought of loosely as a decay coefficient for the covariance between inputs as they become increasingly far apart in the input space; the further apart the inputs are, the less correlated they will be. The rational quadratic (RQ) kernel is defined as
 
 $$
 k_{\text{RQ}}(\mathbf{x}, \mathbf{x'}) = \bigg(1 + \frac{\lVert\mathbf{x} - \mathbf{x'}\rVert^{2}}{2\alpha\ell^2}\bigg)^{-\alpha}, \tag{6}
@@ -162,23 +162,27 @@ Analysing the form of this expression one may notice that the first term $$K(X_*
 
 ### Training
 
-An important objective function for training GPs is the log marginal likelihood or evidence (MacKay, 1991),
+An important objective function for training GPs is the log marginal likelihood or evidence ([MacKay, 1991](https://thesis.library.caltech.edu/25)),
 
 $$
 \log p(\mathbf{y} \mid X, \theta) = \underbrace{-\frac{1}{2} \mathbf{y}^{\top}(K_{\theta}(X, X) + \sigma_{y}^2I)^{-1} \mathbf{y}}_\text{encourages fit with data} \; \underbrace{-\frac{1}{2} \log \lvert K_{\theta}(X, X) + \sigma_{y}^2 I \rvert}_\text{controls model capacity} -\frac{N}{2} \log(2\pi). \tag{14}
 $$
 
-Here $$N$$ is the number of observations and $$\theta$$ again represents the set of kernel hyperparameters to be optimised under the objective. The two terms in the expression for the log marginal likelihood embody Occam's Razor (Rasmussen and Ghahramani, 2001) in their preference for selecting the simplest models that explain the data well as illustrated in Figure 4. The first term in Equation (14) penalises functions that do not fit the data adequately whereas the second term acts as a regulariser, disfavouring overly complex models. The negative log marginal likelihood (NLML) is the GP training objective for all experiments performed in the thesis.
+Here $$N$$ is the number of observations and $$\theta$$ again represents the set of kernel hyperparameters to be optimised under the objective. The two terms in the expression for the log marginal likelihood embody Occam's Razor ([Rasmussen and Ghahramani, 2001](https://proceedings.neurips.cc/paper/2000/hash/0950ca92a4dcf426067cfd2246bb5ff3-Abstract.html)) in their preference for selecting the simplest models that explain the data well as illustrated in Figure 4. The first term in Equation (14) penalises functions that do not fit the data adequately whereas the second term acts as a regulariser, disfavouring overly complex models. The negative log marginal likelihood (NLML) is the GP training objective for all experiments performed in the thesis.
 
-{% include figure.liquid path="assets/img/gp_occam.png" class="img-fluid rounded" zoomable=true alt="A narrow distribution for a simple model and a broad distribution for a complex model over the space of possible datasets" %}
+<div class="row justify-content-center mt-3">
+    <div class="col-sm-8 col-md-6 mt-3 mt-md-0">
+        {% include figure.liquid path="assets/img/gp_occam.png" class="img-fluid rounded" zoomable=true alt="A narrow distribution for a simple model and a broad distribution for a complex model over the space of possible datasets" %}
+    </div>
+</div>
 
 <div class="caption">
-    Figure 4: An illustration of the Bayesian Occam's razor effect introduced by MacKay (2003). If models are interpreted as probability distributions over observations y, the x-axis may be viewed as the space of possible datasets. The simple model (blue) explains datasets inside S well, but not outside. The complex model (red) explains datasets outside S better, but worse inside S. The probability density in S must be lower so as to explain the datasets outside S. Thus, if the dataset one wishes to model lies inside S, Occam's razor assigns preference to the simpler model.
+    Figure 4: An illustration of the Bayesian Occam's razor effect introduced by <a href="http://www.inference.phy.cam.ac.uk/mackay/itila/">MacKay (2003)</a>. If models are interpreted as probability distributions over observations y, the x-axis may be viewed as the space of possible datasets. The simple model (blue) explains datasets inside S well, but not outside. The complex model (red) explains datasets outside S better, but worse inside S. The probability density in S must be lower so as to explain the datasets outside S. Thus, if the dataset one wishes to model lies inside S, Occam's razor assigns preference to the simpler model.
 </div>
 
 ### Bayesian Model Selection
 
-One desirable property of GPs, and Bayesian models in general, is the ability to carry out hierarchical modelling (MacKay, 1992). The three tiers of the modelling hierarchy are:
+One desirable property of GPs, and Bayesian models in general, is the ability to carry out hierarchical modelling ([MacKay, 1992](https://doi.org/10.1162/neco.1992.4.3.415)). The three tiers of the modelling hierarchy are:
 
 1. Model Parameters
 2. Model Hyperparameters
