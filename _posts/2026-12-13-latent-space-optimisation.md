@@ -5,8 +5,8 @@ date: 2026-12-13 13:00:00
 description: "A reflection on ten years of latent space optimisation, from variational autoencoders and automatic chemical design to LLM embeddings trained through a Gaussian process, and on the lineage of the ideas."
 tags: ["Bayesian Optimisation", "Gaussian Processes", "Generative Models"]
 categories: Research
-thumbnail: assets/img/lso_constrained_bo.png
-thumbnail_alt: "The latent space of a variational autoencoder for molecules, showing a valid decoded molecule inside the training data region and an invalid one outside it"
+thumbnail: assets/img/lso_cover.png
+thumbnail_alt: "A molecular property surface over the latent space of a variational autoencoder, with arrows climbing to its peak and the corresponding molecules below"
 giscus_comments: true
 ---
 
